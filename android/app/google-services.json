@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "222312576408",
+    "project_id": "lexicodeck-group18",
+    "storage_bucket": "lexicodeck-group18.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:222312576408:android:6d5db474639b0db280a7ed",
+        "android_client_info": {
+          "package_name": "edu.sabanciuniv.lexicodeck"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7xaG9wVk8w9ooT0pLZgNjhVBHtDR4LPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
