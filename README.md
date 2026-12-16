@@ -18,7 +18,7 @@ A flashcard app for learning vocabulary, built with Flutter. Cards are reviewed 
 What the app will do:
 
 - Make decks and cards (word, translation, example sentence)
-- Daily review of the cards that are due, rated Again / Hard / Good / Easy
+- Daily review of the cards that are due, rated Again / Hard / Okay / Easy
 - Stats: cards learned, accuracy, daily streak
 - Local SQLite database
 
@@ -45,6 +45,34 @@ We built all 12 screens from our wireframes and connected them with navigation. 
 - Forms with validation and a dialog: Add Card, Create/Edit Deck
 - Dark mode: Settings page
 
+## Step 3: Data integration
+
+Step 3 coordinator: Çağan Aydınyüz
+
+The app now works with real data:
+
+- Login and sign up use **Firebase Authentication** (email and password). You stay logged in after closing the app.
+- Decks, cards and study stats are saved in **Cloud Firestore**, under each user's own ID:
+  - `users/{userId}`: name, email, streak, accuracy, cards reviewed per day
+  - `users/{userId}/decks/{deckId}`: name, language1, language2, createdBy, createdAt
+  - `users/{userId}/cards/{cardId}`: deckId, word, translation, example, dueDate, intervalDays, reviewCount, correctCount, createdBy, createdAt
+- Dark mode and notifications are saved on the phone with **SharedPreferences**.
+- Shared state uses **Provider** (`UserProvider`, `DeckProvider`, `CardProvider`, `StatsProvider`, `SettingsProvider`).
+
+Folders:
+
+- `lib/models/`: Deck, Flashcard, UserStats (with fromMap / toMap)
+- `lib/services/`: the only files that talk to Firebase or SharedPreferences
+- `lib/providers/`: shared app state
+- `lib/screens/`: the 12 pages, plus `main_screen.dart` with the bottom bar (Home, Decks, Stats, Settings)
+- `lib/widgets/`: widgets used on many pages
+
+Who did what:
+
+- Çağan: Firebase setup, settings (SharedPreferences), main/AuthGate, bottom bar, Welcome, Home, Review Session, Settings
+- İsmet: Flashcard model, auth service, cards (create, read, update, delete), Log In, Decks, Deck Detail, Add/Edit Card
+- Emre: Deck and UserStats models, decks (create, read, update, delete), stats, Sign Up, Create/Edit Deck, Session Complete, Statistics
+
 ## Running it
 
 Flutter version: 3.35.6
@@ -56,5 +84,8 @@ flutter pub get
 flutter run
 ```
 
-Run it on an Android emulator or a phone. The flag images need internet.
+Run it on an Android emulator or a phone with internet.
 
+Firebase setup: nothing to do. The Firebase config (`android/app/google-services.json`) is in the repo, so the app connects to our Firebase project. Sign up with any email in the app, or use the test account given in our PDF.
+
+The Firestore security rules are in `firestore.rules` (each user can only read and write their own data).
