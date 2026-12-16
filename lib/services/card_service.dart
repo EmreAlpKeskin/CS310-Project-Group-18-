@@ -44,6 +44,17 @@ class CardService {
     });
   }
 
+  // UPDATE: the result of a review (when it is due next and the counts).
+  Future<void> saveReview(String userId, String cardId, int intervalDays, DateTime dueDate, int reviewCount,
+      int correctCount) async {
+    await _cards(userId).doc(cardId).update({
+      'intervalDays': intervalDays,
+      'dueDate': Timestamp.fromDate(dueDate),
+      'reviewCount': reviewCount,
+      'correctCount': correctCount,
+    });
+  }
+
   // DELETE: removes one card.
   Future<void> deleteCard(String userId, String cardId) async {
     await _cards(userId).doc(cardId).delete();

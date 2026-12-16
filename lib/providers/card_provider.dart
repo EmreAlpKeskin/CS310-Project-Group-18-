@@ -75,6 +75,26 @@ class CardProvider extends ChangeNotifier {
     await _service.deleteCard(_userId!, cardId);
   }
 
+  // Saves the answer from the Review Session (simple spaced repetition).
+  // rating: 'Again', 'Hard', 'Okay' or 'Easy'.
+  // Again: see it again now. Hard: same gap. Okay: gap x2. Easy: gap x3.
+  Future<void> reviewCard(Flashcard card, String rating) async {
+    int days = card.intervalDays;
+    if (rating == 'Again') {
+      days = 0;
+    } else if (rating == 'Hard') {
+      days = days < 1 ? 1 : days;
+    } else if (rating == 'Okay') {
+      days = days < 1 ? 1 : days * 2;
+    } else {
+      days = days < 1 ? 3 : days * 3;
+    }
+    int correct = card.correctCount;
+    if (rating != 'Again') correct = correct + 1;
+    final nextDue = DateTime.now().add(Duration(days: days));
+    await _service.saveReview(_userId!, card.id, days, nextDue, card.reviewCount + 1, correct);
+  }
+
   @override
   void dispose() {
     _authSubscription?.cancel();
